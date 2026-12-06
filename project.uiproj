@@ -1,0 +1,6 @@
+{
+  "Name": "DemoblazeDispatcher",
+  "ProjectType": "Process",
+  "Description": "Robotic Enterprise Framework: Dispatcher for demoblaze shopping task (internship)",
+  "MainFile": "Main.xaml"
+}
