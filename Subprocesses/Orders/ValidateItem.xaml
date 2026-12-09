@@ -96,7 +96,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ValidateItem" sap:VirtualizedContainerService.HintSize="1281,2402" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ValidateItem" sap:VirtualizedContainerService.HintSize="1806,2402" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Decimal" Default="[0]" Name="maxPrice" />
       <Variable x:TypeArguments="x:Decimal" Default="[0]" Name="minPrice" />
@@ -116,7 +116,7 @@
         <InArgument x:TypeArguments="x:String">[string.empty]</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[Not in_Config(&quot;AllowedCategories&quot;).ToString.Split(&quot;,&quot;c).&#xD;&#xA;    Any(Function(c) String.Equals(&#xD;&#xA;        c.Trim(),&#xD;&#xA;        in_TransactionItem(&quot;Category&quot;).ToString.Trim(),&#xD;&#xA;        StringComparison.OrdinalIgnoreCase&#xD;&#xA;    ))]" DisplayName="If - Category not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[Not in_Config(&quot;AllowedCategories&quot;).ToString.Split(&quot;,&quot;c).&#xA;    Any(Function(c) String.Equals(&#xA;        c.Trim(),&#xA;        in_TransactionItem(&quot;Category&quot;).ToString.Trim(),&#xA;        StringComparison.OrdinalIgnoreCase&#xA;    ))]" DisplayName="If - Category not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -124,7 +124,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Issue" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign DisplayName="Assign - Issue: Category not valid" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_issue]</OutArgument>
             </Assign.To>
@@ -144,7 +144,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not String.IsNullOrWhiteSpace(&#xD;&#xA;    in_TransactionItem(&quot;Brand&quot;).ToString&#xD;&#xA;) AndAlso&#xD;&#xA;IsNumeric(in_TransactionItem(&quot;Brand&quot;).ToString)]" DisplayName="If - Brand not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[Not String.IsNullOrWhiteSpace(&#xA;    in_TransactionItem(&quot;Brand&quot;).ToString&#xA;) AndAlso&#xA;IsNumeric(in_TransactionItem(&quot;Brand&quot;).ToString)]" DisplayName="If - Brand not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
@@ -152,7 +152,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Issue" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
+          <Assign DisplayName="Assign - Issue: Brand not valid" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_3">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_issue]</OutArgument>
             </Assign.To>
@@ -172,7 +172,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not Decimal.TryParse(&#xD;&#xA;    in_TransactionItem(&quot;Qty&quot;).ToString.Trim(),&#xD;&#xA;    quantity&#xD;&#xA;) OrElse&#xD;&#xA;quantity &lt; CDec(in_Config(&quot;MinimumQuantity&quot;)) OrElse&#xD;&#xA;quantity Mod 1 &lt;&gt; 0 OrElse&#xD;&#xA;quantity &gt; Int32.MaxValue]" DisplayName="If - Quantity not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_3">
+    <If Condition="[Not Decimal.TryParse(&#xA;    in_TransactionItem(&quot;Qty&quot;).ToString.Trim(),&#xA;    quantity&#xA;) OrElse&#xA;quantity &lt; CDec(in_Config(&quot;MinimumQuantity&quot;)) OrElse&#xA;quantity Mod 1 &lt;&gt; 0 OrElse&#xA;quantity &gt; Int32.MaxValue]" DisplayName="If - Quantity not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <sap:WorkflowViewStateService.ViewState>
@@ -180,7 +180,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Issue" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_4">
+          <Assign DisplayName="Assign - Issue: Quantity not valid" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_4">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_issue]</OutArgument>
             </Assign.To>
@@ -200,7 +200,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[Not Decimal.TryParse(&#xD;&#xA;    in_TransactionItem(&quot;Min price per unit&quot;).ToString.Trim(),&#xD;&#xA;    minPrice&#xD;&#xA;) OrElse&#xD;&#xA;Not Decimal.TryParse(&#xD;&#xA;    in_TransactionItem(&quot;Max price per unit&quot;).ToString.Trim(),&#xD;&#xA;    maxPrice&#xD;&#xA;) OrElse&#xD;&#xA;minPrice &lt; CDec(in_Config(&quot;MinimumMinPrice&quot;)) OrElse&#xD;&#xA;maxPrice &lt; CDec(in_Config(&quot;MinimumMaxPrice&quot;)) OrElse&#xD;&#xA;minPrice &gt;= maxPrice]" DisplayName="If - Budget not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[Not Decimal.TryParse(&#xA;    in_TransactionItem(&quot;Min price per unit&quot;).ToString.Trim(),&#xA;    minPrice&#xA;) OrElse&#xA;Not Decimal.TryParse(&#xA;    in_TransactionItem(&quot;Max price per unit&quot;).ToString.Trim(),&#xA;    maxPrice&#xA;) OrElse&#xA;minPrice &lt; CDec(in_Config(&quot;MinimumMinPrice&quot;)) OrElse&#xA;maxPrice &lt; CDec(in_Config(&quot;MinimumMaxPrice&quot;)) OrElse&#xA;minPrice &gt;= maxPrice]" DisplayName="If - Budget not valid" sap:VirtualizedContainerService.HintSize="452,422" sap2010:WorkflowViewState.IdRef="If_4">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
@@ -208,7 +208,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Issue" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_5">
+          <Assign DisplayName="Assign - Issue: Budget not valid" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_5">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_issue]</OutArgument>
             </Assign.To>

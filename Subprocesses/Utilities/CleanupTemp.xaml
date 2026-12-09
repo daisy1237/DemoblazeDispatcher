@@ -92,7 +92,7 @@
       <AssemblyReference>UiPath.Platform</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CleanupTemp" sap:VirtualizedContainerService.HintSize="1252,1781" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CleanupTemp" sap:VirtualizedContainerService.HintSize="1806,1838" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="tempFolderPath" />
     </Sequence.Variables>
@@ -102,7 +102,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message - Workflow started " sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Temp folder cleanup workflow started.&quot;]" />
-    <TryCatch DisplayName="Try Catch - Clean temporary files" sap:VirtualizedContainerService.HintSize="488,1417" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch - Clean temporary files" sap:VirtualizedContainerService.HintSize="488,1474" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <TryCatch.Try>
         <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,1025" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
@@ -152,13 +152,14 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,226" sap2010:WorkflowViewState.IdRef="Sequence_6">
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,283" sap2010:WorkflowViewState.IdRef="Sequence_6">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:LogMessage DisplayName="Log Message - Temporary cleanup failed" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[string.format(&quot;Failed to remove temporary attachments: {0}&quot;,exception.message)]" />
+              <ui:LogMessage DisplayName="Log Message - Temporary cleanup failed" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Error" Message="[string.format(&quot;Failed to remove temporary attachments: {0}&quot;,exception.message)]" />
+              <Rethrow DisplayName="Rethrow - Temorary cleanup failed" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
             </Sequence>
           </ActivityAction>
         </Catch>

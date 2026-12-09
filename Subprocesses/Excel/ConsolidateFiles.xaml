@@ -115,12 +115,11 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ConsolidateFiles" sap:VirtualizedContainerService.HintSize="1252,3472" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ConsolidateFiles" sap:VirtualizedContainerService.HintSize="1806,3472" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="currentRowIndex" />
       <Variable x:TypeArguments="s:String[]" Name="requiredColumns" />
       <Variable x:TypeArguments="sd:DataTable" Name="fileDt" />
-      <Variable x:TypeArguments="s:String[]" Name="missingColumns" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -152,7 +151,7 @@
         <InArgument x:TypeArguments="scg:List(x:String)">[new list(of string)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each - Initialize consolidated columns" sap:VirtualizedContainerService.HintSize="524,403" sap2010:WorkflowViewState.IdRef="ForEach`1_1" MaxIterations="{x:Null}" Values="[requiredColumns]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each - Initialize consolidated columns" sap:VirtualizedContainerService.HintSize="524,403" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[requiredColumns]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
@@ -164,13 +163,13 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="True" AutoIncrement="{x:Null}" Column="{x:Null}" ColumnName="[columnName]" DataTable="[out_consolidatedDt]" DefaultValue="{x:Null}" DisplayName="Add Data Column - Required column" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1" MaxLength="{x:Null}" Unique="{x:Null}" />
+            <ui:AddDataColumn x:TypeArguments="x:Object" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" AllowDBNull="True" ColumnName="[columnName]" DataTable="[out_consolidatedDt]" DisplayName="Add Data Column - Required column" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_1" />
           </Sequence>
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="[in_Config(&quot;ReferenceColumn&quot;).tostring]" DataTable="[out_consolidatedDt]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="524,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_3" />
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each - Excel attachment" sap:VirtualizedContainerService.HintSize="524,1784" sap2010:WorkflowViewState.IdRef="ForEach`1_2" MaxIterations="{x:Null}" Values="[in_attachmentPaths]">
+    <ui:AddDataColumn x:TypeArguments="x:String" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="[in_Config(&quot;ReferenceColumn&quot;).tostring]" DataTable="[out_consolidatedDt]" DisplayName="Add Data Column - Reference column " sap:VirtualizedContainerService.HintSize="524,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_3" />
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each - Excel attachment" sap:VirtualizedContainerService.HintSize="524,1784" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[in_attachmentPaths]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
@@ -186,7 +185,7 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <ui:GetSheets DisplayName="Get Sheets Workbook - Retrieve sheet names" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="GetSheets_1" Result="[sheetNames]" WorkbookPath="[currentFile]" />
-            <ui:ReadRange AddHeaders="True" DataTable="[fileDt]" DisplayName="Read Range Workbook - Order file" sap:VirtualizedContainerService.HintSize="488,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" Password="{x:Null}" Range="{x:Null}" SheetName="[sheetNames.First()]" WorkbookPath="[currentFile]" />
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[fileDt]" DisplayName="Read Range Workbook - Order file" sap:VirtualizedContainerService.HintSize="488,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[sheetNames.First()]" WorkbookPath="[currentFile]" />
             <If Condition="[requiredColumns.all(Function(columnName) fileDt.columns.contains(columnName))]" DisplayName="If - Check file structure" sap:VirtualizedContainerService.HintSize="488,1243" sap2010:WorkflowViewState.IdRef="If_1">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -201,7 +200,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[currentRowIndex]" DataTable="[fileDt]" DisplayName="For Each Row in Data Table - Consolidate orders" sap:VirtualizedContainerService.HintSize="452,454" sap2010:WorkflowViewState.IdRef="ForEachRow_1" MaxIterations="{x:Null}" Values="{x:Null}">
+                  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="[currentRowIndex]" DataTable="[fileDt]" DisplayName="For Each Row in Data Table - Consolidate orders" sap:VirtualizedContainerService.HintSize="452,454" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
                     <ui:ForEachRow.Body>
                       <ActivityAction x:TypeArguments="sd:DataRow">
                         <ActivityAction.Argument>
@@ -213,7 +212,7 @@
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:AddDataRow ArrayRow="[requiredColumns.Select(&#xD;&#xA;    Function(columnName) currentRow(columnName)&#xD;&#xA;).Concat(&#xD;&#xA;    New Object() {&#xD;&#xA;        String.Format(&#xD;&#xA;            &quot;PO-{0}-{1}&quot;,&#xD;&#xA;            in_attachmentReferences(currentFile),&#xD;&#xA;            currentRowIndex + 2&#xD;&#xA;        )&#xD;&#xA;    }&#xD;&#xA;).ToArray()]" DataRow="{x:Null}" DataTable="[out_consolidatedDt]" DisplayName="Add Data Row - Consolidated order" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[requiredColumns.Select(&#xA;    Function(columnName) currentRow(columnName)&#xA;).Concat(&#xA;    New Object() {&#xA;        String.Format(&#xA;            &quot;PO-{0}-{1}&quot;,&#xA;            in_attachmentReferences(currentFile),&#xA;            currentRowIndex + 2&#xA;        )&#xA;    }&#xA;).ToArray()]" DataTable="[out_consolidatedDt]" DisplayName="Add Data Row - Consolidated order" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                         </Sequence>
                       </ActivityAction>
                     </ui:ForEachRow.Body>
@@ -228,7 +227,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[string.format(&quot;Ignoring file due to invalid structure: {0}&quot;,system.io.path.getfilename(currentFile))]" />
+                  <ui:LogMessage DisplayName="Log Message - Ignored file due to invalid structure" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[string.format(&quot;Ignoring file due to invalid structure: {0}&quot;,system.io.path.getfilename(currentFile))]" />
                   <Assign DisplayName="Assign - Add skipped file path" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_4">
                     <Assign.To>
                       <OutArgument x:TypeArguments="scg:List(x:String)">[out_skippedFilePaths]</OutArgument>
