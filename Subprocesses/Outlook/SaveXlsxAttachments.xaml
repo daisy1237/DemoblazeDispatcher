@@ -1,6 +1,5 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="SaveXlsxAttachments" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umam="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umm="clr-namespace:UiPath.MicrosoftOffice365.Models;assembly=UiPath.MicrosoftOffice365" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="out_attachmentReferences" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
     <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
     <x:Property Name="in_emails" Type="InArgument(scg:List(umm:Office365Message))" />
     <x:Property Name="out_processedMails" Type="OutArgument(scg:List(umm:Office365Message))" />
@@ -137,7 +136,7 @@
       <AssemblyReference>System.Text.Encoding.CodePages</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SaveXlsxAttachments" sap:VirtualizedContainerService.HintSize="1252,3522" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SaveXlsxAttachments" sap:VirtualizedContainerService.HintSize="1110,2815" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="mailFolderPath" />
       <Variable x:TypeArguments="s:String[]" Name="savedFiles" />
@@ -148,16 +147,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Save excel attachments from mails workflow started.&quot;]" />
-    <Assign DisplayName="Assign - Initialize attachment references" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_7">
-      <Assign.To>
-        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[out_attachmentReferences]</OutArgument>
-      </Assign.To>
-      <Assign.Value>
-        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new dictionary(of string, string)]</InArgument>
-      </Assign.Value>
-    </Assign>
-    <Assign DisplayName="Assign - Initialize attachments paths" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Save excel attachments from mails workflow started.&quot;]" />
+    <Assign DisplayName="Assign - Initialize attachments paths" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:List(x:String)">[out_attachmentPaths]</OutArgument>
       </Assign.To>
@@ -165,7 +156,7 @@
         <InArgument x:TypeArguments="scg:List(x:String)" xml:space="preserve">[new  List(of string)]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Processed mails" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Assign - Processed mails" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:List(umm:Office365Message)">[out_processedMails]</OutArgument>
       </Assign.To>
@@ -173,19 +164,19 @@
         <InArgument x:TypeArguments="scg:List(umm:Office365Message)" xml:space="preserve">[new  List(of Office365Message)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEach x:TypeArguments="umm:Office365Message" CurrentIndex="[currentMailIndex]" DisplayName="For each - Order email" sap:VirtualizedContainerService.HintSize="524,2458" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_emails]">
+    <ui:ForEach x:TypeArguments="umm:Office365Message" CurrentIndex="[currentMailIndex]" DisplayName="For each - Order email" sap:VirtualizedContainerService.HintSize="488,1926" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_emails]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="umm:Office365Message">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="umm:Office365Message" Name="currentMail" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,2327" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="486,1795" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <Assign sap2010:Annotation.AnnotationText="There will be a different folder for the attachments of each email in case 2 emails have attachments named the same." DisplayName="Assign - Mail folder path" sap:VirtualizedContainerService.HintSize="488,236" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign sap2010:Annotation.AnnotationText="There will be a different folder for the attachments of each email in case 2 emails have attachments named the same." DisplayName="Assign - Mail folder path" sap:VirtualizedContainerService.HintSize="452,236" sap2010:WorkflowViewState.IdRef="Assign_3">
               <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[mailFolderPath]</OutArgument>
               </Assign.To>
@@ -201,9 +192,9 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Email attachments" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[mailFolderPath]" />
-            <umam:DownloadEmailAttachments ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Filter="{x:Null}" NewResult="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" ConflictResolution="[UiPath.MicrosoftOffice365.Enums.ConflictBehavior.Rename]" ConnectionId="00e98a85-d057-4d5b-bd29-bb4368aa9f20" DestinationPath="[mailFolderPath]" DisplayName="Download Email Attachments - Excel files" Email="[currentMail]" ExcludeInlineAttachments="True" FilterByFileNames="[&quot;*&quot;&amp;in_Config(&quot;AttachmentExtension&quot;).tostring]" sap:VirtualizedContainerService.HintSize="488,237" sap2010:WorkflowViewState.IdRef="DownloadEmailAttachments_1" SearchMode="UseSimple" UseConnectionService="True" />
-            <Assign DisplayName="Assign - Get downloaded excel paths" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Folder - Email attachments" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[mailFolderPath]" />
+            <umam:DownloadEmailAttachments ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Filter="{x:Null}" NewResult="{x:Null}" Result="{x:Null}" AuthScopesInvalid="False" ConflictResolution="[UiPath.MicrosoftOffice365.Enums.ConflictBehavior.Rename]" ConnectionId="00e98a85-d057-4d5b-bd29-bb4368aa9f20" DestinationPath="[mailFolderPath]" DisplayName="Download Email Attachments - Excel files" Email="[currentMail]" ExcludeInlineAttachments="True" FilterByFileNames="[&quot;*&quot;&amp;in_Config(&quot;AttachmentExtension&quot;).tostring]" sap:VirtualizedContainerService.HintSize="452,237" sap2010:WorkflowViewState.IdRef="DownloadEmailAttachments_1" SearchMode="UseSimple" UseConnectionService="True" />
+            <Assign DisplayName="Assign - Get downloaded excel paths" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_4">
               <Assign.To>
                 <OutArgument x:TypeArguments="s:String[]">[savedFiles]</OutArgument>
               </Assign.To>
@@ -214,7 +205,7 @@
 )]</InArgument>
               </Assign.Value>
             </Assign>
-            <If Condition="[savedFiles.length&gt;0]" DisplayName="If - Check downloaded attachments" sap:VirtualizedContainerService.HintSize="488,1330" sap2010:WorkflowViewState.IdRef="If_1">
+            <If Condition="[savedFiles.length&gt;0]" DisplayName="If - Check downloaded attachments" sap:VirtualizedContainerService.HintSize="452,798" sap2010:WorkflowViewState.IdRef="If_1">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -222,16 +213,13 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,933" sap2010:WorkflowViewState.IdRef="Sequence_3">
-                  <Sequence.Variables>
-                    <Variable x:TypeArguments="x:String" Name="mailSourceId" />
-                  </Sequence.Variables>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign DisplayName="Assign - Add attachment paths" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+                  <Assign DisplayName="Assign - Add attachment paths" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_5">
                     <Assign.To>
                       <OutArgument x:TypeArguments="scg:List(x:String)">[out_attachmentPaths]</OutArgument>
                     </Assign.To>
@@ -239,67 +227,21 @@
                       <InArgument x:TypeArguments="scg:List(x:String)">[out_attachmentPaths.concat(savedFiles).tolist()]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <Assign DisplayName="Assign - Generate email resource id " sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_10">
-                    <Assign.To>
-                      <OutArgument x:TypeArguments="x:String">[mailSourceId]</OutArgument>
-                    </Assign.To>
-                    <Assign.Value>
-                      <InArgument x:TypeArguments="x:String" xml:space="preserve">[If(
-    String.IsNullOrWhiteSpace(Convert.ToString(currentMail.InternetMessageId)),
-    Convert.ToString(currentMail.MessageId),
-    Convert.ToString(currentMail.InternetMessageId)
-)]</InArgument>
-                    </Assign.Value>
-                  </Assign>
-                  <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each - Generate attachment references" sap:VirtualizedContainerService.HintSize="452,357" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[savedFiles]">
-                    <ui:ForEach.Body>
-                      <ActivityAction x:TypeArguments="x:String">
-                        <ActivityAction.Argument>
-                          <DelegateInArgument x:TypeArguments="x:String" Name="savedFile" />
-                        </ActivityAction.Argument>
-                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_5">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <Assign DisplayName="Assign - Generate reference" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_9">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:String">[out_attachmentReferences(savedFile)]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:String" xml:space="preserve">[Convert.ToHexString(
-    System.Security.Cryptography.SHA256.HashData(
-        System.Text.Encoding.UTF8.GetBytes(
-            String.Join(
-                Environment.NewLine,
-                mailSourceId,
-                System.IO.Path.GetFileName(savedFile)
-            )
-        )
-    )
-)]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                        </Sequence>
-                      </ActivityAction>
-                    </ui:ForEach.Body>
-                  </ui:ForEach>
-                  <ui:LogMessage DisplayName="Log Message - Attachments saved" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[string.format(&quot;Collected {0} excel attachments from current email with index: {1}.&quot;,savedFiles.Length.ToString,currentMailIndex.tostring)]" />
+                  <ui:LogMessage DisplayName="Log Message - Attachments saved" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[string.format(&quot;Collected {0} excel attachments from current email with index: {1}.&quot;,savedFiles.Length.ToString,currentMailIndex.tostring)]" />
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message - No attachments in this mail" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[string.format(&quot;There is no excel attachments in current email with index: {0}.&quot;,currentMailIndex.tostring)]" />
+                  <ui:LogMessage DisplayName="Log Message - No attachments in this mail" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[string.format(&quot;There is no excel attachments in current email with index: {0}.&quot;,currentMailIndex.tostring)]" />
                 </Sequence>
               </If.Else>
             </If>
-            <Assign DisplayName="Assign - Add processed email" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign DisplayName="Assign - Add processed email" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_6">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:List(umm:Office365Message)">[out_processedMails]</OutArgument>
               </Assign.To>
@@ -311,7 +253,7 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <ui:LogMessage DisplayName="Log Message - Attachments summary" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[string.format(&quot;Collected {0} excel files from {1} emails.&quot;,out_attachmentPaths.count.tostring,out_processedMails.count.tostring)]" />
-    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="524,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Save excel attachments from mails workflow reached the end.&quot;]" />
+    <ui:LogMessage DisplayName="Log Message - Attachments summary" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[string.format(&quot;Collected {0} excel files from {1} emails.&quot;,out_attachmentPaths.count.tostring,out_processedMails.count.tostring)]" />
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Save excel attachments from mails workflow reached the end.&quot;]" />
   </Sequence>
 </Activity>

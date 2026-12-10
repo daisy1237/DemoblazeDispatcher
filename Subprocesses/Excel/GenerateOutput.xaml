@@ -43,6 +43,13 @@
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>System.Numerics</x:String>
       <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -107,20 +114,19 @@
       <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GenerateOutput" sap:VirtualizedContainerService.HintSize="1252,4991" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GenerateOutput" sap:VirtualizedContainerService.HintSize="1110,5548" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Int32" Name="duplicateItemsCount">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:Int32" Name="newItemsCount">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="duplicateItemsCount" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="newItemsCount" />
       <Variable x:TypeArguments="x:Boolean" Name="referenceAdded" />
       <Variable x:TypeArguments="x:String" Name="orderReference" />
       <Variable x:TypeArguments="scg:HashSet(x:String)" Name="existingReferences" />
@@ -138,8 +144,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;The output generating workflow started.&quot;]" />
-    <Assign DisplayName="Assign - Get output file path" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;The output generating workflow started.&quot;]" />
+    <Assign DisplayName="Assign - Get output file path" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[outputFilePath]</OutArgument>
       </Assign.To>
@@ -147,7 +153,7 @@
         <InArgument x:TypeArguments="x:String">[in_Config("OutputFilePath").ToString]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get reference column" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+    <Assign DisplayName="Assign - Get reference column" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[referenceColumn]</OutArgument>
       </Assign.To>
@@ -155,7 +161,7 @@
         <InArgument x:TypeArguments="x:String">[in_Config("ReferenceColumn").ToString]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get status column" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+    <Assign DisplayName="Assign - Get status column" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_4">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[statusColumn]</OutArgument>
       </Assign.To>
@@ -163,7 +169,7 @@
         <InArgument x:TypeArguments="x:String">[in_Config("StatusColumn").ToString]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Check existing output file" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Assign - Check existing output file" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Boolean">[outputFileExists]</OutArgument>
       </Assign.To>
@@ -171,7 +177,7 @@
         <InArgument x:TypeArguments="x:Boolean">[System.IO.File.Exists(outputFilePath)]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Initialize merged output table" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+    <Assign DisplayName="Assign - Initialize merged output table" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_5">
       <Assign.To>
         <OutArgument x:TypeArguments="sd:DataTable">[mergedOutputDt]</OutArgument>
       </Assign.To>
@@ -179,7 +185,7 @@
         <InArgument x:TypeArguments="sd:DataTable">[in_outputDt.Clone()]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Initialize references collection" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+    <Assign DisplayName="Assign - Initialize references collection" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_7">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:HashSet(x:String)">[existingReferences]</OutArgument>
       </Assign.To>
@@ -187,7 +193,7 @@
         <InArgument x:TypeArguments="scg:HashSet(x:String)">[New System.Collections.Generic.HashSet(Of String)(StringComparer.Ordinal)]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get expected output columns" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+    <Assign DisplayName="Assign - Get expected output columns" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_8">
       <Assign.To>
         <OutArgument x:TypeArguments="s:String[]">[expectedColumns]</OutArgument>
       </Assign.To>
@@ -197,7 +203,7 @@
     ToArray()]</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[outputFileExists]" DisplayName="If - Existing output file found" sap:VirtualizedContainerService.HintSize="488,57" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[outputFileExists]" DisplayName="If - Existing output file found" sap:VirtualizedContainerService.HintSize="524,57" sap2010:WorkflowViewState.IdRef="If_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -226,7 +232,7 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Throw DisplayName="Throw - Invalid existing output structure" Exception="[New InvalidOperationException(&#xD;&#xA;    &quot;The existing output file has an invalid structure.&quot;&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                <Throw DisplayName="Throw - Invalid existing output structure" Exception="[New InvalidOperationException(&#xA;    &quot;The existing output file has an invalid structure.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Sequence>
             </If.Then>
             <If.Else>
@@ -259,7 +265,7 @@
                       <InArgument x:TypeArguments="x:String">[existingRow(referenceColumn).ToString]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <If Condition="[String.IsNullOrWhiteSpace(orderReference) OrElse&#xD;&#xA;String.IsNullOrWhiteSpace(existingRow(statusColumn).ToString)]" DisplayName="If - Existing order metadata is invalid" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="If_4">
+                  <If Condition="[String.IsNullOrWhiteSpace(orderReference) OrElse&#xA;String.IsNullOrWhiteSpace(existingRow(statusColumn).ToString)]" DisplayName="If - Existing order metadata is invalid" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="If_4">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -273,7 +279,7 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Throw DisplayName="Throw - Missing order reference or status" Exception="[New InvalidOperationException(&#xD;&#xA;    &quot;An existing order has a missing reference or status.&quot;&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                        <Throw DisplayName="Throw - Missing order reference or status" Exception="[New InvalidOperationException(&#xA;    &quot;An existing order has a missing reference or status.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -308,7 +314,7 @@
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <Throw DisplayName="Throw - Duplicate existing order reference" Exception="[New InvalidOperationException(&#xD;&#xA;    &quot;Duplicate references found in the existing output file.&quot;&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                        <Throw DisplayName="Throw - Duplicate existing order reference" Exception="[New InvalidOperationException(&#xA;    &quot;Duplicate references found in the existing output file.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
                       </Sequence>
                     </If.Then>
                     <If.Else>
@@ -321,7 +327,7 @@
                       </Sequence>
                     </If.Else>
                   </If>
-                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[expectedColumns.Select(&#xD;&#xA;    Function(columnName) existingRow(columnName)&#xD;&#xA;).ToArray()]" DataTable="[mergedOutputDt]" DisplayName="Add Data Row - Preserve existing order" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[expectedColumns.Select(&#xA;    Function(columnName) existingRow(columnName)&#xA;).ToArray()]" DataTable="[mergedOutputDt]" DisplayName="Add Data Row - Preserve existing order" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                 </Sequence>
               </ActivityAction>
             </ui:ForEachRow.Body>
@@ -338,7 +344,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_outputDt]" DisplayName="For Each Row in Data Table - Merge validated orders" sap:VirtualizedContainerService.HintSize="488,1659" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_outputDt]" DisplayName="For Each Row in Data Table - Merge validated orders" sap:VirtualizedContainerService.HintSize="524,1659" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
           <ActivityAction.Argument>
@@ -372,7 +378,7 @@
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Throw DisplayName="Throw - No reference for order" Exception="[New InvalidOperationException(&#xD;&#xA;    &quot;A validated order has no reference.&quot;&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_4" />
+                  <Throw DisplayName="Throw - No reference for order" Exception="[New InvalidOperationException(&#xA;    &quot;A validated order has no reference.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_4" />
                 </Sequence>
               </If.Then>
               <If.Else>
@@ -428,7 +434,7 @@
                       <InArgument x:TypeArguments="x:Int32">[duplicateItemsCount+1]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:LogMessage DisplayName="Log Message - Duplicate order skipped" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Warn" Message="[String.Format(&#xD;&#xA;    &quot;Order {0} already exists. Skipping duplicate.&quot;,&#xD;&#xA;    orderReference&#xD;&#xA;)]" />
+                  <ui:LogMessage DisplayName="Log Message - Duplicate order skipped" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Warn" Message="[String.Format(&#xA;    &quot;Order {0} already exists. Skipping duplicate.&quot;,&#xA;    orderReference&#xA;)]" />
                 </Sequence>
               </If.Else>
             </If>
@@ -436,15 +442,15 @@
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
-    <If Condition="[newItemsCount&gt;0]" DisplayName="If - New orders" sap:VirtualizedContainerService.HintSize="488,1511" sap2010:WorkflowViewState.IdRef="If_8">
+    <If Condition="[newItemsCount&gt;0]" DisplayName="If - New orders" sap:VirtualizedContainerService.HintSize="524,2068" sap2010:WorkflowViewState.IdRef="If_8">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,1114" sap2010:WorkflowViewState.IdRef="Sequence_18">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,1671" sap2010:WorkflowViewState.IdRef="Sequence_18">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Generate temporary output path" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_15">
+          <Assign DisplayName="Assign - Generate temporary output path" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_15">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[temporaryFilePath]</OutArgument>
             </Assign.To>
@@ -460,62 +466,154 @@
 )]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:WriteRange DataTable="[mergedOutputDt]" DisplayName="Write Range Workbook - Merged orders" sap:VirtualizedContainerService.HintSize="452,279" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[in_Config(&quot;OutputSheetName&quot;).ToString]" StartingCell="A1" WorkbookPath="[temporaryFilePath]" />
-          <If Condition="[outputFileExists]" DisplayName="If - Replace existing output file" sap:VirtualizedContainerService.HintSize="452,600" sap2010:WorkflowViewState.IdRef="If_9">
-            <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,219" sap2010:WorkflowViewState.IdRef="Sequence_19">
+          <TryCatch DisplayName="Try Catch - Save output file" sap:VirtualizedContainerService.HintSize="488,1436" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch.Try>
+              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,939" sap2010:WorkflowViewState.IdRef="Sequence_22">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <InvokeMethod DisplayName="Invoke Method - Replace existing file" sap:VirtualizedContainerService.HintSize="416,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Replace" TargetType="si:File">
-                  <InArgument x:TypeArguments="x:String">
-                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="temporaryFilePath" />
-                  </InArgument>
-                  <InArgument x:TypeArguments="x:String">
-                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="outputFilePath" />
-                  </InArgument>
-                  <InArgument x:TypeArguments="x:String">
-                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CType(nothing,string)" />
-                  </InArgument>
-                </InvokeMethod>
+                <ui:WriteRange DataTable="[mergedOutputDt]" DisplayName="Write Range Workbook - Merged orders" sap:VirtualizedContainerService.HintSize="452,279" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[in_Config(&quot;OutputSheetName&quot;).ToString]" StartingCell="A1" WorkbookPath="[temporaryFilePath]" />
+                <If Condition="[outputFileExists]" DisplayName="If - Replace existing output file" sap:VirtualizedContainerService.HintSize="452,600" sap2010:WorkflowViewState.IdRef="If_9">
+                  <If.Then>
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,219" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <InvokeMethod DisplayName="Invoke Method - Replace existing file" sap:VirtualizedContainerService.HintSize="416,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Replace" TargetType="si:File">
+                        <InArgument x:TypeArguments="x:String">[temporaryFilePath]</InArgument>
+                        <InArgument x:TypeArguments="x:String">[outputFilePath]</InArgument>
+                        <InArgument x:TypeArguments="x:String">[CType(nothing,string)]</InArgument>
+                      </InvokeMethod>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,219" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <InvokeMethod DisplayName="Invoke Method - Publish new output file" sap:VirtualizedContainerService.HintSize="416,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Move" TargetType="si:File">
+                        <InArgument x:TypeArguments="x:String">[temporaryFilePath]</InArgument>
+                        <InArgument x:TypeArguments="x:String">[outputFilePath]</InArgument>
+                      </InvokeMethod>
+                    </Sequence>
+                  </If.Else>
+                </If>
               </Sequence>
-            </If.Then>
-            <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,219" sap2010:WorkflowViewState.IdRef="Sequence_20">
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,340" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message - Output generation failed" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[String.Format(&#xD;&#xA;    &quot;Failed to generate output file: {0}&quot;,&#xD;&#xA;    exception.Message&#xD;&#xA;)]" />
+                    <TryCatch DisplayName="Try Catch - Remove temporary output" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,422" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If Condition="[System.IO.File.Exists(temporaryFilePath)]" DisplayName="If - Temporary output exists" sap:VirtualizedContainerService.HintSize="452,362" sap2010:WorkflowViewState.IdRef="If_10">
+                            <If.Then>
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:DeleteFileX DisplayName="Delete File - Temporary output" sap:VirtualizedContainerService.HintSize="416,115" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[temporaryFilePath]" />
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,226" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Log Message - Temporary output cleanup failed" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Error" Message="[exception.Message]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                      <TryCatch.Finally>
+                        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </TryCatch.Finally>
+                    </TryCatch>
+                    <Rethrow DisplayName="Rethrow - Output generation failed" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+            <TryCatch.Finally>
+              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_24">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <InvokeMethod DisplayName="Invoke Method - Publish new output file" sap:VirtualizedContainerService.HintSize="416,159" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Move" TargetType="si:File">
-                  <InArgument x:TypeArguments="x:String">
-                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="temporaryFilePath" />
-                  </InArgument>
-                  <InArgument x:TypeArguments="x:String">
-                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="outputFilePath" />
-                  </InArgument>
-                </InvokeMethod>
               </Sequence>
-            </If.Else>
-          </If>
+            </TryCatch.Finally>
+          </TryCatch>
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,226" sap2010:WorkflowViewState.IdRef="Sequence_21">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,226" sap2010:WorkflowViewState.IdRef="Sequence_21">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message - No new orders to save" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;No new validated orders to save. Output file unchanged.&quot;]" />
+          <ui:LogMessage DisplayName="Log Message - No new orders to save" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;No new validated orders to save. Output file unchanged.&quot;]" />
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message - Output merge summary" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&#xD;&#xA;    &quot;Output merge completed. New items: {0}. Duplicates skipped: {1}. Total stored items: {2}.&quot;,&#xD;&#xA;    newItemsCount,&#xD;&#xA;    duplicateItemsCount,&#xD;&#xA;    mergedOutputDt.Rows.Count&#xD;&#xA;)]" />
-    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;The output generating workflow reached the end.&quot;]" />
+    <ui:LogMessage DisplayName="Log Message - Output merge summary" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&#xA;    &quot;Output merge completed. New items: {0}. Duplicates skipped: {1}. Total stored items: {2}.&quot;,&#xA;    newItemsCount,&#xA;    duplicateItemsCount,&#xA;    mergedOutputDt.Rows.Count&#xA;)]" />
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="524,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;The output generating workflow reached the end.&quot;]" />
   </Sequence>
 </Activity>
